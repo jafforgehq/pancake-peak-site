@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakfast in orbit · Pancake Peak</title><meta name="description" content="Stack pancakes into space with the cat chef of Maple Café. A one-tap arcade game by Jafforge for iOS and Android.">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"><meta name="theme-color" content="#fff1ce">
+<meta property="og:title" content="Breakfast in orbit · Pancake Peak"><meta property="og:image" content="https://jafforgehq.github.io/pancake-peak-site/icon.png">
+</head><body><header><nav><a href="./"><img src="icon.png" alt="">Pancake Peak</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav><div class="awning"></div></header>
+<main><section class="hero"><div class="inner"><div class="copy">
+<img src="logo.svg" alt="Pancake Peak"><h1>Breakfast <span>in orbit.</span></h1>
+<p>One little café. One very tall order. Time each tap to stack pancakes all the way from the Alps to the stars.</p>
+<button id="watch" type="button" aria-controls="clip">▶ &nbsp; Watch gameplay</button>
+<small>Coming to iOS &amp; Android</small></div>
+<div class="scene"><div class="screen"><video id="clip" poster="stack.jpg" muted playsinline preload="none" aria-label="Silent gameplay showing timed drops, Sky Tour and the café"><source src="preview.mp4" type="video/mp4"></video></div><img class="host" src="chef0.svg" alt=""></div></div></section>
+<section class="tour"><div class="label">Inside Maple Café</div><h2>From plate to planet.</h2>
+<div class="inner"><figure><img src="berry.jpg" alt="The chef celebrates ten layers of berry pancakes"><figcaption><h3>Hit the sweet spot</h3>Land three perfect drops in a row to double the next five rewards. Every tenth pancake serves an order.</figcaption></figure>
+<figure><img src="orbit.jpg" alt="A tower of pancakes above Earth"><figcaption><h3>Mind the wind</h3>Climb through nine skies. Practice a tricky stretch in Sky Tour, then return to your endless stack.</figcaption></figure>
+<figure><img src="cafe.jpg" alt="The café at the foot of the mountains"><figcaption><h3>Keep the café open</h3>Put coins toward another table or a new topping. Your café earns for up to eight hours while you’re away.</figcaption></figure></div></section>
+<script>
+const button=document.querySelector('#watch'),clip=document.querySelector('#clip')
+button.onclick=async()=>{
+ if(!clip.paused){clip.pause();return}
+ clip.controls=true
+ try{await clip.play()}catch{button.textContent="Play in video player"}
+ clip.scrollIntoView({block:"center"})
+}
+clip.onplay=()=>button.textContent="Ⅱ   Pause gameplay"
+clip.onpause=()=>button.textContent="▶   Resume gameplay"
+clip.onended=()=>{button.textContent="▶   Watch again";clip.controls=false}
+</script></main>
+<footer><div class="inner"><span><img alt="" src="guest0.svg"><img alt="" src="guest2.svg">© 2026 Jafforge</span><a href="./">Game</a><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></div></footer></body></html>
